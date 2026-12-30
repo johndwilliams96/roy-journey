@@ -35,7 +35,8 @@ var ITEMS = [
     { label: "1st Flr", start: "2027-07-17", end: "2028-12-25", monthOnly: false }
   ] },
   // Custom Decor Agreement 12.9.2026 (lump sum $11,558,067, same as the 12/2/26 reduced scope price) sent 12/10/26 per Trello move to Sent to Client. Earlier: reduced scope sent 12/2/26; $14,562,798 package sent 9/25/26. Onsite Feb 2028 carried over.
-  { id: "P6", project: "Natsukashii Decor Package", sent: "2026-12-10", mobs: [{ label: "Onsite", start: "2028-02-01", monthOnly: true }] },
+  // Awarded per John 12/30/2026: escalation frozen (no added days, 0.0%).
+  { id: "P6", project: "Natsukashii Decor Package", sent: "2026-12-10", awarded: "2026-12-30", mobs: [{ label: "Onsite", start: "2028-02-01", monthOnly: true }] },
   // Base, Mid and Cadillac merged into one row per John: finalized 3-option schedule sent to client 11/4/26.
   // Mobilize Onsite per Kickapoo_Preliminary Schedule_3 Options_11.3.2026.pdf Rev. 11/4/2026:
   // Base and Mid Sun 12/5/27; Cadillac Sun 12/12/27. Onsite ends at Grand Opening: Base 2/6/28, Mid 6/4/28, Cadillac 7/23/28.
@@ -127,6 +128,7 @@ var TR = XR - 6;
 function fit(left, w) {
   return Math.max(TL, Math.min(left, TR - w));
 }
+var MAX_AGE_DAYS = 60;
 function computeRows(today) {
   var out = [];
   var list = [];
@@ -136,6 +138,7 @@ function computeRows(today) {
     var i = list[n];
     var sent = parseDate(i.sent);
     var daysSince = Math.round((today.getTime() - sent.getTime()) / DAY);
+    if (daysSince >= MAX_AGE_DAYS) continue;
     var over = i.awarded ? 0 : Math.max(0, daysSince - VALIDITY_DAYS);
     var shift = MOB_DAYS_PER_DAY * over;
     var bars = [];
